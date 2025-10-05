@@ -1,0 +1,67 @@
+import os
+
+doc_path = os.path.expanduser("~/Documents/menu_system")
+if not os.path.exists(doc_path):
+    os.makedirs(doc_path)
+
+print("---Student Records---")
+while True:
+    print("1. Register Student")
+    print("2. Open Student Record")
+    print("3. Exit")
+
+    try:
+        lagay = int(input("Enter number: "))
+    except ValueError:
+        print("Invalid input. Please enter a number between 1-3.\n")
+        continue
+
+    if lagay == 1:
+        print("--Register Student---")
+        stno = int(input("Student No.: "))
+        last = input("Last Name: ")
+        first = input("First Name: ")
+        middle = input("Middle Initial: ")
+        program = input("Program: ")
+        age = int(input("Age: "))
+        gender = input("Gender: ")
+        bday = input("Birthday (DD-MM-YYYY): ")
+        contno = int(input("Contact No.: "))
+
+        data = [
+            f"Student No.: {stno}",
+            f"Full Name: {last}, {first} {middle}.",
+            f"Program: {program}",
+            f"Age: {age}",
+            f"Gender: {gender}",
+            f"Birthday: {bday}",
+            f"Contact No.: {contno}"
+        ]
+
+        file_path = os.path.join(doc_path, f"{stno}.txt")
+
+        with open(file_path, "w") as f:
+            for line in data:
+                f.write(line + "\n")
+
+        print(f"Records from Student No.: {stno} saved successfully.\n")
+
+    elif lagay == 2:
+        stno = input("Enter Student No.: ")
+        file_path = os.path.join(doc_path, stno + ".txt")
+
+        try:
+            with open(file_path, 'r') as f:
+                print("\n--Student Record--")
+                for line in f:
+                    print(line.strip())
+        except FileNotFoundError:
+            print("✖ Student record not found.\n")
+
+    elif lagay == 3:
+        print("Thank you. Goodbye!")
+        break
+
+    else:
+        print("\nInvalid input. Please pick again.\n")
+    
